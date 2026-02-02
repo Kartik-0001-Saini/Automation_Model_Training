@@ -1,74 +1,63 @@
 Automation Model Training
-This repository contains a low-code machine learning platform designed to automate the process of data cleaning, preprocessing, and model selection. The system supports Tabular Data, NLP, and Computer Vision tasks, providing both manual control and fully automated recommendation paths.
+This repository provides a low-code platform designed to automate the machine learning lifecycle. It streamlines the processes of data cleaning, feature engineering, and model selection for tabular, text, and image datasets. The system is built with Python and Streamlit, offering both a manual tuning interface and an automated recommendation engine.
 
-Project Capabilities
-Tabular Data Processing
-The system performs automated diagnostic checks on CSV files to determine whether the task is Regression or Classification. It identifies null values and data types to prepare the pipeline.
+Features
+Automated Data Diagnostics: Scans CSV files to identify task types (Classification/Regression), detect null values, and evaluate class distribution.
+Intelligent Data Cleaning: Offers multiple strategies for handling missing data, including row removal or statistical imputation (Mean, Median, Mode).
+Class Imbalance Correction: Implements SMOTE (Synthetic Minority Over-sampling Technique) to balance target variables for classification tasks.
+Multi-Modal Support: Dedicated pipelines for Tabular data, Natural Language Processing (TF-IDF/BOW), and Computer Vision (CNN/Transfer Learning).
+Model Benchmarking: Automatically compares algorithms including Logistic Regression, Random Forest, SVC, and XGBoost using 5-Fold Cross-Validation.
+Hyperparameter Tuning: Provides manual control over model parameters such as learning rate, tree depth, and regularization strength.
 
-Data Cleaning: Users can choose between dropping rows with missing values or applying statistical imputation (mean for integers, median for floats, and mode for objects).
+How It Works
+The platform operates through a structured decision-making pipeline:
+Data Ingestion: The user uploads a dataset or specifies a directory. The system performs an initial "Check" to map out the data architecture.
+Preprocessing: Categorical variables are transformed via Label Encoding, and missing values are addressed based on user preference or automated defaults.
+Manual Mode: The user selects a specific model and fine-tunes hyperparameters via a sidebar interface.
+Recommended Mode: The system iterates through multiple models, scores them using cross-validation, and selects the highest-performing version.
+Serialization: The final trained model is exported as a .sav file (Pickle) alongside a modified version of the dataset for deployment readiness.
 
-Class Balancing: Includes SMOTE (Synthetic Minority Over-sampling Technique) to handle datasets with significant class imbalance.
+Project Structure
+Plaintext
+├── app.py              # Streamlit frontend and UI components
+├── MachineTraining.py  # Core logic for NLP, Image, and Tabular processing
+├── best_model.sav      # Serialized output of the highest-performing model
+├── modified_dataset.csv # Preprocessed and encoded version of the input data
+├── requirements.txt    # List of project dependencies
+└── README.md           # Project documentation
+Installation
+1. Clone the Repository
+Bash
+git clone https://github.com/Kartik-0001-Saini/Automation-Model-Training.git
+cd Automation-Model-Training
+2. Set Up a Virtual Environment
+Bash
+python -m venv venv
+# On Windows:
+venv\Scripts\activate
+# On macOS/Linux:
+source venv/bin/activate
+3. Install Dependencies
+Bash
+pip install pandas scikit-learn xgboost imbalanced-learn tensorflow streamlit opencv-python pillow split-folders
+Usage
+To start the application, run the following command in your terminal:
 
-Encoding: Automatically handles categorical data through LabelEncoder.
+Bash
+streamlit run app.py
+Workflow
+Tabular Data: Upload CSV -> Select Target -> Choose Manual/Recommended training -> Download Model.
+NLP: Enter Dataset Name -> Select Tokenizer (TF-IDF/BOW) -> Train -> Download Model.
+Image: Provide Image Path -> Select Model (CNN/ResNet50/MobileNet) -> Execute Training.
 
-Model Selection: Runs a comparison across Logistic Regression, SVC, Random Forest, and XGBoost using 5-Fold Cross-Validation to identify the most accurate algorithm.
+Technologies Used
+Python: Primary development language.
+Streamlit: Web interface for the no-code experience.
+Scikit-learn / XGBoost: Traditional machine learning and evaluation.
+TensorFlow / Keras: Deep learning for image classification.
+Imbalanced-learn: Handling skewed datasets.
+OpenCV / PIL: Image processing and transformations.
 
-Natural Language Processing (NLP)
-A dedicated module for text classification that manages the text pipeline from raw strings to trained models.
 
-Tokenization: Supports both TF-IDF and Bag of Words (BOW) vectorization.
-
-Optimization: Compares multiple classifiers to find the best fit for the specific text features provided.
-
-Computer Vision (Image Classification)
-The image module automates the folder restructuring and model training process for deep learning.
-
-Preprocessing: Automates dataset splitting into train, test, and validation sets with a 70/20/10 ratio.
-
-Models: Supports custom Sequential CNN architectures and Transfer Learning via ResNet50 and MobileNet.
-
-Augmentation: Implements real-time image transformation (rotation, shear, zoom, and horizontal flips) to improve model generalization.
-
-Technical Architecture
-The application is built using a modular structure:
-
-Core Engine (MachineTraining.py): Contains the logic for data checking, imputation, SMOTE implementation, and the training loops for sklearn and Keras models.
-
-Interface (app.py): A Streamlit-based dashboard that allows users to upload files, visualize data statistics, and download the final serialized model.
-
-Dependencies
-Python 3.x
-
-Pandas & NumPy
-
-Scikit-learn
-
-XGBoost
-
-TensorFlow / Keras
-
-Streamlit
-
-OpenCV
-
-Imbalanced-learn
-
-Usage Instructions
-Clone the repository: git clone https://github.com/Kartik-0001-Saini/Automation-Model-Training.git
-
-Install requirements: Install the necessary libraries via pip (pandas, sklearn, xgboost, tensorflow, streamlit, opencv-python).
-
-Launch the platform: Run 'streamlit run app.py' from your terminal.
-
-Workflow:
-
-Upload a CSV or point to an image directory.
-
-Run the "Information" and "Analysis" modules to understand data health.
-
-Select "Manual" for hyperparameter control or "Recommended" for the auto-selection of the best model.
-
-Download the 'best_model.sav' file for deployment.
-
-Author
-Kartik Saini AI & ML BTech Student GitHub: Kartik-0001-Saini
+Author: Kartik Saini AI & ML BTech Student
+GitHub: Kartik-0001-Saini
