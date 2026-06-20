@@ -28,7 +28,7 @@ Plaintext
 Installation
 1. Clone the Repository
 Bash
-git clone https://github.com/Kartik-0001-Saini/Automation-Model-Training.git
+git clone https:[//github.com/Kartik-0001-Saini/Automation-Model-Training.git](https://github.com/Kartik-0001-Saini/Automation_Model_Training)
 cd Automation-Model-Training
 2. Set Up a Virtual Environment
 Bash
