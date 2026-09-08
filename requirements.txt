@@ -7,3 +7,4 @@ opencv-python-headless
 xgboost
 split-folders
 joblib
+imbalanced-learn
