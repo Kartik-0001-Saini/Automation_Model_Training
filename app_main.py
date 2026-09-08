@@ -9,6 +9,7 @@ import  MachineTraining as ML
 import streamlit as st 
 import time
 import pandas as pd
+import tempfile
 
 st.header("Predictive system")
 st.sidebar.header("Dropdown Menu")
@@ -19,19 +20,22 @@ if selected_option==options[0]:
     
 elif selected_option==options[1]:
     uploaded_file = st.file_uploader("Upload your dataset (CSV file)", type=["csv"])
+    a = None
 
     if uploaded_file is not None:
-        # Display file path-like name (Streamlit does not give full OS path)
-        a="/"+uploaded_file.name
-        st.write("File selected:", a)
-    if st.button("Information of dataset"):
+        # Store the upload temporarily so the training functions can read it by path.
+        with tempfile.NamedTemporaryFile(delete=False, suffix=".csv") as temp_file:
+            temp_file.write(uploaded_file.getvalue())
+            a = temp_file.name
+        st.write("File selected:", uploaded_file.name)
+    if st.button("Information of dataset") and a is not None:
         c=ML.info(a)
         st.write("the number of rows:",c[0])
         st.write("the number of columns:",c[1])
         st.write("the name of each attributes are ",c[2])
         st.balloons()
     b=st.text_input("enter the output attribute for the dataset")
-    if st.button("Analysis of dataset"):
+    if st.button("Analysis of dataset") and a is not None:
         with st.spinner("Analyzing dataset... ⏳"):
             progress_bar = st.progress(0)
 
@@ -163,7 +167,7 @@ elif selected_option==options[1]:
                         
         else:
             t=0
-        if st.button("Predictive System"):
+        if st.button("Predictive System") and a is not None:
             with st.spinner("Training the model... ⏳"):
                 progress_bar = st.progress(0)
 
@@ -176,7 +180,7 @@ elif selected_option==options[1]:
                 st.write("The model is ",c[0])
                 st.write("The accuracy of this model is ",c[1])
     elif choice=="Recommended":
-        if st.button("Predictive system:"):
+        if st.button("Predictive system:") and a is not None:
             # k = ML.check(a, b)
             # if k[1]==1:
             #

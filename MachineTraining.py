@@ -27,16 +27,22 @@ warnings.filterwarnings('ignore')
 import splitfolders
 from keras import activations
 from keras import models, layers
+
+def _csv_path(path):
+    path = os.fspath(path)
+    if os.path.isabs(path) or os.path.exists(path):
+        return path
+    return os.path.join(os.path.expanduser("~/Downloads"), path.lstrip("/\\"))
+
 def info(path):
-    q=r"C:\Users\KARTIK SAINI\Downloads"+path
+    q = _csv_path(path)
     a=pd.read_csv(q)
     r,c=a.shape[0],a.shape[1]
     b=a.columns
     attributes=b
     return [r,c,attributes]
 def check(path,output):
-    p=r"C:\Users\KARTIK SAINI\Downloads"
-    o = p + path
+    o = _csv_path(path)
     a = pd.read_csv(o)
     n=a[output]
     c=d=e=f=0
@@ -65,7 +71,7 @@ def check(path,output):
             break
     return c,d,e,f,q,g
 def null(path):
-    q=r"C:\Users\KARTIK SAINI\Downloads"+path
+    q = _csv_path(path)
     a = pd.read_csv(q)
     b = a.shape
     w = a.columns
@@ -107,7 +113,7 @@ def null(path):
 
     return a
 def preproces(path,output):
-    q=r"C:\Users\KARTIK SAINI\Downloads"+path
+    q = _csv_path(path)
     a=pd.read_csv(q)
     b=a.shape
     w=a.columns
@@ -435,7 +441,7 @@ def image(path,q,m):
 
 
 def ttrain(path,output,p,o,u,y,t):
-    q=r"C:\Users\KARTIK SAINI\Downloads"+path
+    q = _csv_path(path)
     a=pd.read_csv(q)
     b=a.shape
     w=a.columns
