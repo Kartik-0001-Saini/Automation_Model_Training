@@ -2,7 +2,7 @@
 """
 Created on Sat Feb 15 23:32:05 2025
 
-@author: Lenovo
+@author: Kartik
 """
 import pickle as pk
 import  MachineTraining as ML
@@ -211,9 +211,9 @@ elif selected_option==options[1]:
             st.write("the accuracy achive by each model during  cross val score are ")
             m=[]
             n=[]
-            for i in c[5]:
-                m.append(i)
-                n.append(c[5][i])
+            for model, accuracy in c[5].items():
+                m.append(model.__class__.__name__)
+                n.append(accuracy)
             k={"Models":m,"Accuracy":n}
             results_df=pd.DataFrame(k)
             st.dataframe(results_df)
