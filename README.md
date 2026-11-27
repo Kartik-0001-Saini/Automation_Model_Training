@@ -39,7 +39,7 @@ To start the application, run the following command in your terminal:
 Bash
 venv\Scripts\python.exe -m streamlit run app_main.py
 Workflow
-Text data: Upload CSV -> Select text and label columns -> Select TF-IDF or Bag-of-Words -> Train -> Download Model.
+Text data: Upload CSV -> Select text and label columns -> Analysis Dataset(Recommended or Manual) -> Predicative System
 
 Technologies Used
 Python: Primary development language.
