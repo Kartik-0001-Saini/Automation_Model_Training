@@ -14,7 +14,7 @@ import tempfile
 st.header("Predictive system")
 st.sidebar.header("Dropdown Menu")
 options = ["Home","Text", "NLP", "Image"]
-selected_option = st.sidebar.selectbox("Choose an option", options)
+selected_option = st.sidebar.selectbox("Choose an option", options, index=options.index("Text"))
 if selected_option==options[0]:
     st.write("the predictive system is used to run file ")
     
