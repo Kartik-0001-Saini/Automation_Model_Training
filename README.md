@@ -1,45 +1,51 @@
-# Automation Model Training
+Automation Model Training
+This repository provides a Streamlit application for training text classification models from CSV datasets. The current interface exposes only the text workflow and supports TF-IDF and Bag-of-Words vectorization.
 
-A low-code platform designed to automate the machine learning lifecycle. It streamlines data cleaning, feature engineering, model selection, and model training for tabular, text, and image datasets.
+Features
+Text classification: Select a text column and label column from an uploaded CSV.
+Text vectorization: Choose TF-IDF or Bag-of-Words.
+Model benchmarking: Compares Logistic Regression, Random Forest, SVC, and XGBoost.
+Model download: Download the trained classifier after training.
 
-The system is built with Python and Streamlit and provides both a manual tuning interface and an automated recommendation engine.
+How It Works
+Upload a CSV with a text column and a label column, select both columns and a vectorizer, then train and download the resulting model.
 
-## 🚀 Live Project
+Project Structure
+Plaintext
+├── app_main.py         # Text-only Streamlit frontend
+├── MachineTraining.py  # Text training logic and retained training helpers
+├── best_model.sav      # Serialized output of the highest-performing model
+├── modified_dataset.csv # Preprocessed and encoded version of the input data
+├── requirements.txt    # List of project dependencies
+└── README.md           # Project documentation
+Installation
+1. Clone the Repository
+Bash
+git clone https:[//github.com/Kartik-0001-Saini/Automation-Model-Training.git](https://github.com/Kartik-0001-Saini/Automation_Model_Training)
+cd Automation-Model-Training
+2. Set Up a Virtual Environment
+Bash
+python -m venv venv
+# On Windows:
+venv\Scripts\activate
+# On macOS/Linux:
+source venv/bin/activate
+3. Install Dependencies
+Bash
+pip install pandas scikit-learn xgboost imbalanced-learn tensorflow streamlit opencv-python pillow split-folders
+Usage
+To start the application, run the following command in your terminal:
 
-👉 **[Open Automation Model Training](https://automationmodeltraining-kartiksaini.streamlit.app/)**
+Bash
+venv\Scripts\python.exe -m streamlit run app_main.py
+Workflow
+Text data: Upload CSV -> Select text and label columns -> Select TF-IDF or Bag-of-Words -> Train -> Download Model.
 
-## ✨ Features
+Technologies Used
+Python: Primary development language.
+Streamlit: Web interface for the no-code experience.
+Scikit-learn / XGBoost: Text classification and evaluation.
 
-- **Automated Data Diagnostics:** Scans CSV files to identify task types (Classification/Regression), detect null values, and evaluate class distribution.
-- **Intelligent Data Cleaning:** Provides strategies for handling missing data, including row removal and statistical imputation (Mean, Median, Mode).
-- **Class Imbalance Correction:** Implements SMOTE (Synthetic Minority Over-sampling Technique) for classification tasks.
-- **Multi-Modal Support:** Supports Tabular data, Natural Language Processing (TF-IDF/BOW), and Computer Vision (CNN/Transfer Learning).
-- **Model Benchmarking:** Compares algorithms including Logistic Regression, Random Forest, SVC, and XGBoost using cross-validation.
-- **Hyperparameter Tuning:** Provides manual control over model parameters such as learning rate, tree depth, and regularization strength.
-- **Model Serialization:** Allows trained models to be saved and used for deployment.
 
-## 🔄 How It Works
-
-The platform operates through a structured machine learning pipeline:
-
-1. **Data Ingestion:** Upload a dataset and inspect its structure.
-2. **Data Analysis:** Analyze columns, missing values, data types, and target variables.
-3. **Preprocessing:** Handle missing values and transform categorical variables.
-4. **Training Mode:**
-   - **Manual Mode:** Select a model and tune its parameters.
-   - **Recommended Mode:** Automatically compares multiple models and recommends the best-performing model.
-5. **Evaluation:** Models are evaluated using appropriate performance metrics.
-6. **Serialization:** The trained model can be exported as a `.sav` file.
-
-## 📁 Project Structure
-
-```text
-Automation_Model_Training/
-│
-├── app_main.py              # Streamlit frontend and UI
-├── MachineTraining.py       # Core machine learning logic
-├── best_model.sav           # Serialized trained model
-├── modified_dataset.csv     # Preprocessed dataset
-├── requirements.txt         # Project dependencies
-├── .gitignore               # Git ignored files
-└── README.md                # Project documentation
+Author: Kartik Saini AI & ML BTech Student
+GitHub: Kartik-0001-Saini
